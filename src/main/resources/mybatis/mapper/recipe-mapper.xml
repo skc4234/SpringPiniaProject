@@ -5,7 +5,6 @@
 		WHERE no IN(SELECT no FROM recipe
 					INTERSECT
 					SELECT no FROM recipeDetail)
-		ORDER BY no DESC
 	</sql>
 	<!-- 목록 출력
 			- Mapper 연결
@@ -19,6 +18,7 @@
 		SELECT no,poster,title,chef
 		FROM recipe
 		<include refid="where-no"/>
+		ORDER BY no DESC
 		OFFSET #{start} ROWS FETCH NEXT 12 ROWS ONLY 
 	</select>
 	
